@@ -8,7 +8,7 @@ with open('requirements.txt') as f:
 
 setuptools.setup(
     name='scatspectra',
-    version='2.0.3',
+    version='2.0.4',
     author='Rudy Morel',
     author_email='rmorel@flatironinstitute.org',
     description=
