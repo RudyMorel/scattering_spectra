@@ -337,7 +337,7 @@ class HMCPricer:
         X = discount * self.get_price(x_prev) + self.get_hedge(x_prev) * (discount * x_curr - x_prev)[None, :]
 
         regr = LinearRegression(fit_intercept=False)
-        regr.fit(X.T, Y)
+        regr.fit(X.T, Y, sample_weight=self.ave.weights)
         param_prev = regr.coef_
 
         # param_test = scipy.linalg.pinv(X @ X.T) @ X @ Y
@@ -361,7 +361,7 @@ class HMCPricer:
         # substracting a deterministic path doesn't change the option price
         if self.detrend:
             dlny = np.diff(np.log(x), axis=-1)
-            dlny -= dlny.mean(0, keepdims=True)
+            dlny -= self.ave.avg(dlny, axis=0, keepdims=True)
             lny = cumsum_zero(dlny)
             y = 100.0 * np.exp(lny)
         else:
